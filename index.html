@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Display-Augen installieren</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{--t:#2a2233;--g:#fbf8f6;--f:#8a3a8c;--l:#e4d9e2;--n:#6b5c6a}
+*{box-sizing:border-box}body{margin:0;background:var(--g);color:var(--t);font:17px/1.55 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:40px 20px 64px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:40px 0 8px}
+p{margin:0 0 16px}.box{margin:28px 0;padding:24px 0;border-block:1px solid var(--l)}
+button{min-height:52px;padding:0 28px;border:0;border-radius:14px;background:var(--f);color:#fff;font:600 18px system-ui,sans-serif;cursor:pointer}
+button:hover{background:#6f2c71}button:focus-visible{outline:3px solid #ffb07c;outline-offset:3px}
+.k{font-size:15px;color:var(--n);margin:14px 0 0}li{margin:8px 0}kbd{font:600 15px system-ui,sans-serif;border:1px solid var(--n);border-radius:5px;padding:1px 7px}
+</style></head><body><main>
+<h1>Display-Augen installieren</h1>
+<p>Für den ESP32-S3 SuperMini mit zwei runden GC9A01-Displays. Du brauchst nur diese Seite und ein USB-C-Datenkabel.</p>
+<ol><li>ESP32 mit dem Computer verbinden.</li><li>Auf „Installieren“ klicken und den Anschluss auswählen. Er heißt meist „USB JTAG/serial debug unit“.</li><li>Den Schritten folgen und warten, bis die Installation fertig ist.</li></ol>
+<div class="box"><esp-web-install-button manifest="manifest.json">
+<button slot="activate">Installieren</button>
+<span slot="unsupported">Dieser Browser kann den ESP32 nicht ansprechen. Öffne die Seite am Computer in Chrome oder Edge.</span>
+<span slot="not-allowed">Die Seite muss über https geöffnet werden, sonst sperrt der Browser den USB-Zugriff.</span>
+</esp-web-install-button>
+<p class="k">Die Installation löscht alles, was vorher auf dem ESP32 war.</p></div>
+<h2>Der ESP32 wird nicht gefunden</h2>
+<p>Halte <kbd>BOOT</kbd> gedrückt, tippe kurz auf <kbd>RESET</kbd> und lass <kbd>BOOT</kbd> wieder los. Klicke dann noch einmal auf „Installieren“. Hilft das nicht, probiere ein anderes Kabel, denn manche laden nur und übertragen keine Daten. Nach der Installation einmal auf <kbd>RESET</kbd> tippen.</p>
+<h2>Mit dem Handy verbinden</h2>
+<ol><li>Nach dem Einschalten zeigen die Displays kurz ein Testbild. Danach steht zehn Sekunden lang links der WLAN-Name und rechts das Passwort, jeweils auf zwei Zeilen. Beides ohne Leerzeichen eingeben.</li><li>Das Handy mit diesem WLAN verbinden und auch ohne Internet verbunden bleiben.</li><li>Im Browser <b>http://192.168.4.1</b> öffnen.</li></ol>
+<p>Noch keine Displays angeschlossen? Klicke nach der Installation auf „Logs &amp; Console“. Dort stehen Name und Passwort alle fünf Sekunden.</p>
+</main></body></html>
